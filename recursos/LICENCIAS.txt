@@ -1,0 +1,25 @@
+NubeLocal — avisos de licencias de terceros
+============================================
+
+NubeLocal es un instalador y panel que descarga y pone en marcha, sin modificarlos, estos programas libres.
+Cada uno conserva su licencia; NubeLocal no está afiliado a ninguno de sus autores. Los nombres y logotipos
+citados son marcas de sus dueños.
+
+· Immich — https://github.com/immich-app/immich
+  Licencia: GNU Affero General Public License v3.0 (AGPL-3.0). Se usan las imágenes oficiales publicadas en
+  ghcr.io/immich-app, sin cambios. Código fuente completo de la versión instalada: https://github.com/immich-app/immich
+  (etiqueta de la versión en uso). Si lo pides, te facilitamos una copia del código fuente correspondiente.
+
+· Docker Engine (Moby) y Docker Compose — Apache License 2.0 (paquetes de Alpine Linux).
+· Alpine Linux (sistema mínimo dentro de WSL) — varias licencias libres (MIT, GPL-2.0 y otras), https://alpinelinux.org
+· Tailscale (cliente) — BSD-3-Clause, https://github.com/tailscale/tailscale. El servicio Tailscale tiene sus
+  propias condiciones; la cuenta gratuita es tuya y personal.
+· WireGuard (wireguard-tools, módulo del núcleo) — GPL-2.0, https://www.wireguard.com. Imagen
+  linuxserver/wireguard — GPL-3.0, https://github.com/linuxserver/docker-wireguard. La app WireGuard del iPhone
+  es de sus autores y se instala desde la App Store.
+· Node.js (imagen node:alpine del vigía y de la apertura del puerto del router) — MIT, https://nodejs.org
+· Valkey — BSD-3-Clause. PostgreSQL — PostgreSQL License. VectorChord — AGPL-3.0 / ELv2 (imagen oficial de Immich).
+· Electron — MIT. qrcode (npm) — MIT. ssh2 (npm, conexión con tu servidor) — MIT, https://github.com/mscdex/ssh2
+· En Mac: Colima — MIT; Lima — Apache-2.0.
+
+El texto completo de cada licencia está en el repositorio de cada proyecto.

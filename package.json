@@ -1,0 +1,89 @@
+{
+    "name": "nubelocal",
+    "productName": "NubeLocal",
+    "version": "0.1.0",
+    "description": "Tu nube de fotos en tu propio ordenador (con Immich).",
+    "main": "src/main.js",
+    "private": true,
+    "scripts": {
+        "prestart": "node scripts/empaquetar-puerta.js",
+        "start": "electron .",
+        "demo": "electron . --demo",
+        "rootfs": "node scripts/bajar-rootfs.js",
+        "predist:win": "node scripts/empaquetar-puerta.js",
+        "dist:win": "electron-builder --win nsis --publish never",
+        "predist:mac": "node scripts/empaquetar-puerta.js",
+        "dist:mac": "electron-builder --mac dmg --publish never",
+        "puerta": "node scripts/empaquetar-puerta.js"
+    },
+    "dependencies": {
+        "qrcode": "1.5.4",
+        "ssh2": "1.16.0"
+    },
+    "devDependencies": {
+        "electron": "45.6.1",
+        "electron-builder": "25.1.8",
+        "esbuild": "^0.24.2"
+    },
+    "build": {
+        "appId": "es.assetlab.nubelocal",
+        "productName": "NubeLocal",
+        "copyright": "© 2026 NubeLocal",
+        "directories": {
+            "buildResources": "build",
+            "output": "dist"
+        },
+        "files": [
+            "src/**/*",
+            "package.json",
+            "!src/**/*.map"
+        ],
+        "extraResources": [
+            {
+                "filter": [
+                    "*.tar"
+                ],
+                "from": "recursos/linux",
+                "to": "linux"
+            },
+            {
+                "to": "LICENCIAS.txt",
+                "from": "recursos/LICENCIAS.txt"
+            }
+        ],
+        "win": {
+            "icon": "build/icon.png",
+            "target": [
+                "nsis"
+            ],
+            "artifactName": "NubeLocal-Instalar-${version}.exe"
+        },
+        "nsis": {
+            "include": "build/installer.nsh",
+            "createDesktopShortcut": true,
+            "shortcutName": "NubeLocal",
+            "oneClick": true,
+            "perMachine": false,
+            "createStartMenuShortcut": true,
+            "deleteAppDataOnUninstall": true,
+            "runAfterFinish": true
+        },
+        "mac": {
+            "icon": "build/icon-mac.png",
+            "category": "public.app-category.photography",
+            "target": [
+                "dmg"
+            ],
+            "extraResources": [
+                {
+                    "to": "mac",
+                    "from": "recursos/mac"
+                }
+            ],
+            "artifactName": "NubeLocal-${version}-${arch}.dmg"
+        },
+        "dmg": {
+            "title": "NubeLocal"
+        }
+    }
+}

@@ -1,0 +1,84 @@
+# Compila el instalador de Windows desde este repositorio y, si la firma de SignPath está configurada, lo firma.
+# - A mano (workflow_dispatch) o al subir una etiqueta v* (p. ej. v0.1.0).
+# - Con etiqueta, publica una Release de GitHub con el instalador (firmado si se ha podido).
+# Firma: variables del repo SIGNPATH_ORGANIZATION_ID y SIGNPATH_PROJECT_SLUG y el secreto SIGNPATH_API_TOKEN.
+# Mientras no existan, el paso de firma se salta y el instalador sale sin firmar.
+name: compilar
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Sistema base de la distro (Alpine minirootfs oficial)
+        run: npm run rootfs
+      - name: Compilar el instalador
+        run: npm run dist:win
+      - name: Huella del instalador sin firmar
+        shell: pwsh
+        run: Get-FileHash dist\NubeLocal-Instalar-*.exe -Algorithm SHA256 | Format-List
+
+      - name: Subir el instalador sin firmar
+        id: sin-firmar
+        uses: actions/upload-artifact@v4
+        with:
+          name: instalador-sin-firmar
+          path: dist/NubeLocal-Instalar-*.exe
+          if-no-files-found: error
+
+      - name: Firmar con SignPath
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ startsWith(github.ref, 'refs/tags/v') && 'release-signing' || 'test-signing' }}
+          artifact-configuration-slug: initial
+          github-artifact-id: ${{ steps.sin-firmar.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 3600
+          output-artifact-directory: firmado
+
+      - name: Comprobar la firma
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem firmado\NubeLocal-Instalar-*.exe | Select-Object -First 1
+          $s = Get-AuthenticodeSignature $exe.FullName
+          "$($exe.Name): $($s.Status) · $($s.SignerCertificate.Subject)"
+          if ($s.Status -ne 'Valid') { throw "La firma no es válida: $($s.StatusMessage)" }
+          Get-FileHash $exe.FullName -Algorithm SHA256 | Format-List
+
+      - name: Subir el instalador firmado
+        if: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: instalador-firmado
+          path: firmado/NubeLocal-Instalar-*.exe
+          if-no-files-found: error
+
+      - name: Publicar la Release
+        if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $dir = if (Test-Path firmado) { 'firmado' } else { 'dist' }
+          $exe = (Get-ChildItem "$dir\NubeLocal-Instalar-*.exe" | Select-Object -First 1).FullName
+          $notas = "Instalador de Windows compilado por GitHub Actions desde este repositorio.`n`nCode signing policy: https://github.com/${{ github.repository }}#code-signing-policy"
+          gh release create "${{ github.ref_name }}" $exe --title "NubeLocal ${{ github.ref_name }}" --notes $notas

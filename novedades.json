@@ -1,0 +1,28 @@
+{
+  "app": "NubeLocal",
+  "web": "https://nubelocal.magmoragroup.com/novedades",
+  "versiones": [
+    {
+      "version": "0.1.0",
+      "fecha": "2026-12-07",
+      "titulo": "Primera versión",
+      "resumen": "La primera versión de NubeLocal convierte tu ordenador en la nube privada de las fotos de tu iPhone, sin pasar por servicios de terceros.",
+      "añadido": [
+        "Instalación de la nube en tu ordenador con un asistente paso a paso.",
+        "Instalación en un servidor Linux propio por SSH, desde el mismo asistente.",
+        "Copia automática de fotos y vídeos del iPhone, con una guía para conectarlo y hacer la primera copia.",
+        "Importación de tus fotos de iCloud, con iCloud para Windows o con la copia que da Apple en privacy.apple.com.",
+        "Visor «Ver mis fotos», con barra de años y buscador.",
+        "Acceso desde fuera de casa por Tailscale o WireGuard, con cambio automático al otro si uno falla.",
+        "Familia: añade a otras personas con una invitación de un solo uso por QR y, si quieres, con un límite de espacio.",
+        "Biblioteca en un NAS (SMB o NFS) y copia de seguridad en un almacenamiento S3.",
+        "Uso de una nube Immich que ya tengas en el ordenador, sin instalar otra.",
+        "Verificación en dos pasos obligatoria para entrar.",
+        "Vigilancia continua: avisa si cambia la IP de casa o se desconecta el disco de fotos, y se pausa hasta que vuelve."
+      ],
+      "mejorado": [],
+      "arreglado": [],
+      "quitado": []
+    }
+  ]
+}

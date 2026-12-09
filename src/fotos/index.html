@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis fotos · NubeLocal</title>
+<link rel="stylesheet" href="fotos.css">
+</head>
+<body>
+<div class="fondo" aria-hidden="true"><div class="capa" id="fondoA"></div><div class="capa" id="fondoB"></div><div class="velo"></div></div>
+
+<header class="barra">
+  <div class="marca"><img src="logo.svg" alt="" width="20" height="20"><span>NubeLocal</span><i>·</i><em>Mis fotos</em></div>
+  <div class="buscador" id="buscador">
+    <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <input id="busca" type="search" autocomplete="off" spellcheck="false" placeholder="Busca: playa, Madrid, agosto 2023, un nombre…" aria-label="Buscar en tus fotos" aria-controls="sugerencias" aria-expanded="false">
+    <kbd>/</kbd>
+    <div class="sugerencias cristal" id="sugerencias" role="listbox" hidden></div>
+  </div>
+  <div class="tipos" role="radiogroup" aria-label="Qué enseñar">
+    <button type="button" role="radio" data-tipo="todo" aria-checked="true">Todo</button>
+    <button type="button" role="radio" data-tipo="fotos" aria-checked="false">Fotos</button>
+    <button type="button" role="radio" data-tipo="videos" aria-checked="false">Vídeos</button>
+  </div>
+  <div class="ventana">
+    <button class="vbtn" data-control="minimizar" aria-label="Minimizar"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6h8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button>
+    <button class="vbtn" data-control="maximizar" aria-label="Maximizar"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+    <button class="vbtn cerrar" data-control="cerrar" aria-label="Cerrar"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<div class="cuerpo">
+  <nav class="lateral cristal" aria-label="Secciones">
+    <button type="button" class="sec" data-vista="biblioteca"><span class="ic" data-icono="biblioteca"></span>Biblioteca</button>
+    <button type="button" class="sec" data-vista="albumes"><span class="ic" data-icono="albumes"></span>Álbumes</button>
+    <button type="button" class="sec" data-vista="personas"><span class="ic" data-icono="personas"></span>Personas</button>
+    <button type="button" class="sec" data-vista="lugares"><span class="ic" data-icono="lugares"></span>Lugares</button>
+    <button type="button" class="sec" data-vista="categorias"><span class="ic" data-icono="categorias"></span>Categorías</button>
+    <div class="separa"></div>
+    <label class="dia-campo"><span>Ir a un día</span><input type="date" id="dia" min="1990-01-01"></label>
+    <div class="cuenta-total" id="cuentaTotal"></div>
+  </nav>
+
+  <main class="contenido" id="contenido" tabindex="-1">
+    <div class="cabeza" id="cabeza"></div>
+    <div id="lista"></div>
+    <div class="cargando" id="cargando" hidden><i></i><i></i><i></i></div>
+  </main>
+
+  <nav class="anios cristal" id="anios" aria-label="Años" hidden></nav>
+</div>
+
+<div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-label="Foto">
+  <div class="visor-fondo" id="visorFondo"></div>
+  <div class="visor-escena" id="visorEscena"></div>
+  <button class="vflecha izq" id="vAnterior" aria-label="Anterior"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="vflecha der" id="vSiguiente" aria-label="Siguiente"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <aside class="ficha cristal" id="ficha"></aside>
+  <button class="vcerrar cristal" id="vCerrar" aria-label="Cerrar (Esc)"><svg width="14" height="14" viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+</div>
+
+<div class="aviso cristal" id="aviso" role="status" hidden></div>
+<script src="fotos.js"></script>
+</body>
+</html>
